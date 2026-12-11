@@ -276,28 +276,6 @@
       height: 100%;
       border: 0;
     }
-    .embed-placeholder {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: var(--cp-surface-soft);
-    }
-    .embed-load {
-      min-width: 180px;
-      min-height: 48px;
-      border: 1px solid var(--cp-accent);
-      border-radius: 10px;
-      background: var(--cp-accent);
-      color: var(--cp-accent-fg);
-      cursor: pointer;
-      font-weight: 800;
-    }
-    .embed-load:hover {
-      background: var(--cp-accent-hover);
-      border-color: var(--cp-accent-hover);
-    }
-
     .footer {
       display: flex;
       justify-content: space-between;
@@ -380,24 +358,20 @@
             <ul class="resource-links">
               <li><a href="https://www.youtube.com/watch?v=AArI948SDz8" target="_blank" rel="noreferrer">YouTube 1</a></li>
               <li><a href="https://www.youtube.com/watch?v=xbCa0aa4tRM" target="_blank" rel="noreferrer">YouTube 2</a></li>
-              <li><a href="https://speakerdeck.com/satonaoki/github-universe-2026-keynote-japanese" target="_blank" rel="noreferrer"><span class="en">Japanese slides</span><span class="ja">日本語スライド</span></a></li>
+              <li><a href="https://speakerdeck.com/satonaoki/github-universe-2026-keynote-japanese" target="_blank" rel="noreferrer"><span class="en">Japanese slides on Speaker Deck</span><span class="ja">Speaker Deckの日本語スライド</span></a></li>
             </ul>
           </div>
           <div class="embed-grid">
             <div class="embed-card half">
               <span class="embed-label">YouTube · Opening keynote</span>
               <div class="media-frame">
-                <div class="embed-placeholder">
-                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/AArI948SDz8" data-title="GitHub Universe 2026 opening keynote">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
-                </div>
+                <iframe src="https://www.youtube-nocookie.com/embed/AArI948SDz8" title="GitHub Universe 2026 opening keynote" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               </div>
             </div>
             <div class="embed-card half">
-              <span class="embed-label">Speaker Deck · <span class="ja">日本語</span><span class="en">Japanese</span></span>
+              <span class="embed-label">YouTube · Keynote recap</span>
               <div class="media-frame">
-                <div class="embed-placeholder">
-                  <button class="embed-load" type="button" data-embed="https://speakerdeck.com/satonaoki/github-universe-2026-keynote-japanese/embed" data-title="GitHub Universe 2026 Keynote Japanese slides">▣ <span class="en">Load slides</span><span class="ja">スライドを読み込む</span></button>
-                </div>
+                <iframe src="https://www.youtube-nocookie.com/embed/xbCa0aa4tRM" title="GitHub Universe 2026 opening keynote recap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               </div>
             </div>
           </div>
@@ -419,9 +393,7 @@
             <div class="embed-card">
               <span class="embed-label">YouTube · Session video</span>
               <div class="media-frame">
-                <div class="embed-placeholder">
-                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/JSC8eVojIWY" data-title="How we optimize GitHub Copilot for every new model">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
-                </div>
+                <iframe src="https://www.youtube-nocookie.com/embed/JSC8eVojIWY" title="How we optimize GitHub Copilot for every new model" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               </div>
             </div>
           </div>
@@ -454,24 +426,14 @@
             </h3>
             <ul class="resource-links">
               <li><a href="https://www.youtube.com/watch?v=ZR4v1c4CClc" target="_blank" rel="noreferrer">YouTube</a></li>
-              <li><a href="https://speakerdeck.com/satonaoki/microsoft-ignite-2026-keynote-japanese" target="_blank" rel="noreferrer"><span class="en">Japanese slides</span><span class="ja">日本語スライド</span></a></li>
+              <li><a href="https://speakerdeck.com/satonaoki/microsoft-ignite-2026-keynote-japanese" target="_blank" rel="noreferrer"><span class="en">Japanese slides on Speaker Deck</span><span class="ja">Speaker Deckの日本語スライド</span></a></li>
             </ul>
           </div>
           <div class="embed-grid">
-            <div class="embed-card half">
+            <div class="embed-card">
               <span class="embed-label">YouTube · Opening keynote</span>
               <div class="media-frame">
-                <div class="embed-placeholder">
-                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/ZR4v1c4CClc" data-title="Microsoft Ignite opening keynote 2026">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
-                </div>
-              </div>
-            </div>
-            <div class="embed-card half">
-              <span class="embed-label">Speaker Deck · <span class="ja">日本語</span><span class="en">Japanese</span></span>
-              <div class="media-frame">
-                <div class="embed-placeholder">
-                  <button class="embed-load" type="button" data-embed="https://speakerdeck.com/satonaoki/microsoft-ignite-2026-keynote-japanese/embed" data-title="Microsoft Ignite 2026 Keynote Japanese slides">▣ <span class="en">Load slides</span><span class="ja">スライドを読み込む</span></button>
-                </div>
+                <iframe src="https://www.youtube-nocookie.com/embed/ZR4v1c4CClc" title="Microsoft Ignite opening keynote 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               </div>
             </div>
           </div>
@@ -508,9 +470,7 @@
             <div class="embed-card">
               <span class="embed-label">YouTube · BRK257</span>
               <div class="media-frame">
-                <div class="embed-placeholder">
-                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/Z2U-bSRzDLM" data-title="Inside Microsoft: How we scale expertise with Foundry agents">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
-                </div>
+                <iframe src="https://www.youtube-nocookie.com/embed/Z2U-bSRzDLM" title="Inside Microsoft: How we scale expertise with Foundry agents" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               </div>
             </div>
           </div>
@@ -547,17 +507,6 @@
       document.documentElement.setAttribute("data-theme", current === "dark" ? "light" : "dark");
     });
 
-    document.querySelectorAll(".embed-load").forEach((button) => {
-      button.addEventListener("click", () => {
-        const frame = document.createElement("iframe");
-        frame.src = button.dataset.embed;
-        frame.title = button.dataset.title;
-        frame.loading = "eager";
-        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        frame.allowFullscreen = true;
-        button.parentElement.replaceWith(frame);
-      });
-    });
   </script>
 </body>
 </html>
