@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>GitHub Universe &amp; Microsoft Ignite 2026 Updates</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--cp-link); }
+    button, input { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--cp-border);
+      background: var(--cp-panel-strong);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cp-text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+      font-size: 14px;
+    }
+    .actions { display: flex; gap: 8px; }
+    .icon-button, .lang-button {
+      min-height: 40px;
+      border: 1px solid var(--cp-border);
+      border-radius: 10px;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      cursor: pointer;
+    }
+    .icon-button { width: 40px; }
+    .lang-button {
+      padding: 0 12px;
+      font-weight: 700;
+    }
+    .icon-button:hover, .lang-button:hover {
+      border-color: var(--cp-border-strong);
+      background: var(--cp-surface-soft);
+    }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 48px 24px 80px; }
+    .hero {
+      margin-bottom: 40px;
+      padding: 48px;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      box-shadow: var(--cp-shadow);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--cp-accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+    .hero p {
+      max-width: 720px;
+      margin: 20px 0 0;
+      color: var(--cp-text-muted);
+      font-size: 18px;
+    }
+
+    .event-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .event-nav a {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border: 1px solid var(--cp-border);
+      border-radius: 10px;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .event-nav a:hover {
+      border-color: var(--cp-accent);
+      color: var(--cp-accent);
+    }
+
+    .event { margin-bottom: 56px; scroll-margin-top: 88px; }
+    .event-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .event-heading h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+    }
+    .event-heading a { font-weight: 700; white-space: nowrap; }
+
+    .session-list {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .session {
+      grid-column: span 12;
+      overflow: hidden;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      box-shadow: var(--cp-shadow);
+    }
+    .session.featured { grid-column: span 12; }
+    .session-half { grid-column: span 6; }
+    .session-content { padding: 20px 20px 16px; }
+    .session-title {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .session-title a {
+      color: var(--cp-text);
+      text-decoration: none;
+    }
+    .session-title a:hover { color: var(--cp-accent); }
+    .resource-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .resource-links a {
+      color: var(--cp-link);
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .resource-links a:hover { color: var(--cp-accent); }
+
+    .embed-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      padding: 0 20px 20px;
+    }
+    .embed-card { grid-column: span 12; }
+    .embed-card.half { grid-column: span 6; }
+    .embed-label {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--cp-text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--cp-border);
+      border-radius: 10px;
+      background: var(--cp-surface-soft);
+    }
+    .media-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .embed-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: var(--cp-surface-soft);
+    }
+    .embed-load {
+      min-width: 180px;
+      min-height: 48px;
+      border: 1px solid var(--cp-accent);
+      border-radius: 10px;
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .embed-load:hover {
+      background: var(--cp-accent-hover);
+      border-color: var(--cp-accent-hover);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--cp-border);
+      color: var(--cp-text-muted);
+      font-size: 14px;
+    }
+
+    [lang="ja"] .en { display: none; }
+    [lang="en"] .ja { display: none; }
+
+    @media (max-width: 760px) {
+      .topbar-inner { padding: 0 16px; }
+      main { padding: 24px 16px 56px; }
+      .hero { padding: 28px 20px; }
+      .hero p { font-size: 16px; }
+      .session-half, .embed-card.half { grid-column: span 12; }
+      .event-heading { align-items: start; flex-direction: column; }
+      .footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Page top">
+        <span class="brand-mark">26</span>
+        <span><span class="en">Conference Updates</span><span class="ja">カンファレンス更新</span></span>
+      </a>
+      <div class="actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+        <button class="lang-button" id="langToggle" type="button" aria-label="Switch language">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow"><span class="en">Event links and highlights</span><span class="ja">イベントリンクとハイライト</span></p>
+      <h1>
+        <span class="en">GitHub Universe &amp;<br>Microsoft Ignite 2026</span>
+        <span class="ja">GitHub Universe &amp;<br>Microsoft Ignite 2026</span>
+      </h1>
+      <p>
+        <span class="en">A curated collection of keynotes, sessions, videos, and Japanese slide decks from two major developer and cloud events.</span>
+        <span class="ja">主要なデベロッパー／クラウドイベントの基調講演、セッション、動画、日本語スライドをまとめました。</span>
+      </p>
+    </section>
+
+    <nav class="event-nav" aria-label="Events">
+      <a href="#github-universe">GitHub Universe</a>
+      <a href="#microsoft-ignite">Microsoft Ignite</a>
+    </nav>
+
+    <section class="event" id="github-universe">
+      <div class="event-heading">
+        <h2>GitHub Universe 2026</h2>
+        <div>
+          <a href="https://githubuniverse.com/" target="_blank" rel="noreferrer">
+            <span class="en">Official event</span><span class="ja">公式イベント</span>
+          </a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/events/universe/recap" target="_blank" rel="noreferrer">
+            <span class="en">Recap</span><span class="ja">まとめ</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="session-list">
+        <article class="session featured">
+          <div class="session-content">
+            <h3 class="session-title">
+              <a href="https://reg.githubuniverse.com/flow/github/universe26/attendee-portal/page/sessioncatalog/session/1786370222106001jLNQ" target="_blank" rel="noreferrer">
+                <span class="en">Opening keynote: building the next era of software</span>
+                <span class="ja">オープニング基調講演：ソフトウェアの次の時代をつくる</span>
+              </a>
+            </h3>
+            <ul class="resource-links">
+              <li><a href="https://www.youtube.com/watch?v=AArI948SDz8" target="_blank" rel="noreferrer">YouTube 1</a></li>
+              <li><a href="https://www.youtube.com/watch?v=xbCa0aa4tRM" target="_blank" rel="noreferrer">YouTube 2</a></li>
+              <li><a href="https://speakerdeck.com/satonaoki/github-universe-2026-keynote-japanese" target="_blank" rel="noreferrer"><span class="en">Japanese slides</span><span class="ja">日本語スライド</span></a></li>
+            </ul>
+          </div>
+          <div class="embed-grid">
+            <div class="embed-card half">
+              <span class="embed-label">YouTube · Opening keynote</span>
+              <div class="media-frame">
+                <div class="embed-placeholder">
+                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/AArI948SDz8" data-title="GitHub Universe 2026 opening keynote">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="embed-card half">
+              <span class="embed-label">Speaker Deck · <span class="ja">日本語</span><span class="en">Japanese</span></span>
+              <div class="media-frame">
+                <div class="embed-placeholder">
+                  <button class="embed-load" type="button" data-embed="https://speakerdeck.com/satonaoki/github-universe-2026-keynote-japanese/embed" data-title="GitHub Universe 2026 Keynote Japanese slides">▣ <span class="en">Load slides</span><span class="ja">スライドを読み込む</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="session">
+          <div class="session-content">
+            <h3 class="session-title">
+              <a href="https://reg.githubuniverse.com/flow/github/universe26/attendee-portal/page/sessioncatalog/session/1777584211997001vbxd" target="_blank" rel="noreferrer">
+                How we optimize GitHub Copilot for every new model
+              </a>
+            </h3>
+            <ul class="resource-links">
+              <li><a href="https://www.youtube.com/watch?v=JSC8eVojIWY" target="_blank" rel="noreferrer">YouTube</a></li>
+              <li><a href="https://static.rainfocus.com/github/universe26/sess/1777584211997001vbxd/sessionppt/LDR1434D_How%20we%20optimize%20GitHub%20Copilot%20for%20every%20new%20model._1794237677335001JPcY.pdf" target="_blank" rel="noreferrer"><span class="en">Session PDF</span><span class="ja">セッションPDF</span></a></li>
+            </ul>
+          </div>
+          <div class="embed-grid">
+            <div class="embed-card">
+              <span class="embed-label">YouTube · Session video</span>
+              <div class="media-frame">
+                <div class="embed-placeholder">
+                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/JSC8eVojIWY" data-title="How we optimize GitHub Copilot for every new model">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="event" id="microsoft-ignite">
+      <div class="event-heading">
+        <h2>Microsoft Ignite 2026</h2>
+        <div>
+          <a href="https://ignite.microsoft.com/en-US/home" target="_blank" rel="noreferrer">
+            <span class="en">Official event</span><span class="ja">公式イベント</span>
+          </a>
+          &nbsp;·&nbsp;
+          <a href="https://news.microsoft.com/events/ignite/2026/book-of-news/" target="_blank" rel="noreferrer">
+            <span class="en">Book of News</span><span class="ja">ニュースブック</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="session-list">
+        <article class="session featured">
+          <div class="session-content">
+            <h3 class="session-title">
+              <a href="https://ignite.microsoft.com/en-US/sessions/1787856726055001EpP1-1789751960282001d6eI" target="_blank" rel="noreferrer">
+                <span class="en">Microsoft Ignite opening keynote</span>
+                <span class="ja">Microsoft Ignite オープニング基調講演</span>
+              </a>
+            </h3>
+            <ul class="resource-links">
+              <li><a href="https://www.youtube.com/watch?v=ZR4v1c4CClc" target="_blank" rel="noreferrer">YouTube</a></li>
+              <li><a href="https://speakerdeck.com/satonaoki/microsoft-ignite-2026-keynote-japanese" target="_blank" rel="noreferrer"><span class="en">Japanese slides</span><span class="ja">日本語スライド</span></a></li>
+            </ul>
+          </div>
+          <div class="embed-grid">
+            <div class="embed-card half">
+              <span class="embed-label">YouTube · Opening keynote</span>
+              <div class="media-frame">
+                <div class="embed-placeholder">
+                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/ZR4v1c4CClc" data-title="Microsoft Ignite opening keynote 2026">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="embed-card half">
+              <span class="embed-label">Speaker Deck · <span class="ja">日本語</span><span class="en">Japanese</span></span>
+              <div class="media-frame">
+                <div class="embed-placeholder">
+                  <button class="embed-load" type="button" data-embed="https://speakerdeck.com/satonaoki/microsoft-ignite-2026-keynote-japanese/embed" data-title="Microsoft Ignite 2026 Keynote Japanese slides">▣ <span class="en">Load slides</span><span class="ja">スライドを読み込む</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="session session-half">
+          <div class="session-content">
+            <h3 class="session-title">
+              <a href="https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1776631798007001nGQM" target="_blank" rel="noreferrer">Mark Russinovich</a>
+            </h3>
+          </div>
+        </article>
+
+        <article class="session session-half">
+          <div class="session-content">
+            <h3 class="session-title">
+              <a href="https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1769008130185001WAvh" target="_blank" rel="noreferrer">Scott Hanselman</a>
+            </h3>
+          </div>
+        </article>
+
+        <article class="session">
+          <div class="session-content">
+            <h3 class="session-title">
+              <a href="https://ignite.microsoft.com/en-US/sessions/1787856612152001EML6-1791588246178001Cxpk" target="_blank" rel="noreferrer">
+                Inside Microsoft: How we scale expertise with Foundry agents
+              </a>
+            </h3>
+            <ul class="resource-links">
+              <li><a href="https://www.youtube.com/watch?v=Z2U-bSRzDLM" target="_blank" rel="noreferrer">YouTube · BRK257</a></li>
+            </ul>
+          </div>
+          <div class="embed-grid">
+            <div class="embed-card">
+              <span class="embed-label">YouTube · BRK257</span>
+              <div class="media-frame">
+                <div class="embed-placeholder">
+                  <button class="embed-load" type="button" data-embed="https://www.youtube-nocookie.com/embed/Z2U-bSRzDLM" data-title="Inside Microsoft: How we scale expertise with Foundry agents">▶ <span class="en">Load video</span><span class="ja">動画を読み込む</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><span class="en">Source:</span><span class="ja">出典:</span> <a href="./content.md">content.md</a></span>
+      <span><span class="en">Last updated</span><span class="ja">更新</span> · 2026</span>
+    </footer>
+  </main>
+
+  <script>
+    const langToggle = document.getElementById("langToggle");
+    const themeToggle = document.getElementById("themeToggle");
+
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+      langToggle.textContent = language === "en" ? "日本語" : "English";
+      langToggle.setAttribute("aria-label", language === "en" ? "日本語に切り替え" : "Switch to English");
+      localStorage.setItem("conferenceLanguage", language);
+    }
+
+    const savedLanguage = localStorage.getItem("conferenceLanguage");
+    setLanguage(savedLanguage === "ja" ? "ja" : "en");
+
+    langToggle.addEventListener("click", () => {
+      setLanguage(document.documentElement.lang === "en" ? "ja" : "en");
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+    });
+
+    document.querySelectorAll(".embed-load").forEach((button) => {
+      button.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.src = button.dataset.embed;
+        frame.title = button.dataset.title;
+        frame.loading = "eager";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        frame.allowFullscreen = true;
+        button.parentElement.replaceWith(frame);
+      });
+    });
+  </script>
+</body>
+</html>
