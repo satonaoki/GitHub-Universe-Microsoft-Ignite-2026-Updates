@@ -1,0 +1,18 @@
+name: Check SpeakerDeck embeds
+on:
+  push:
+    branches:
+      - satonaoki-silver-meme
+    paths:
+      - .github/workflows/check-speakerdeck.yml
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch public embed metadata
+        run: |
+          curl --fail --show-error --get 'https://speakerdeck.com/oembed.json' --data-urlencode 'url=https://speakerdeck.com/satonaoki/github-universe-2026-keynote-japanese'
+          echo
+          curl --fail --show-error --get 'https://speakerdeck.com/oembed.json' --data-urlencode 'url=https://speakerdeck.com/satonaoki/microsoft-ignite-2026-keynote-japanese'
+          echo
